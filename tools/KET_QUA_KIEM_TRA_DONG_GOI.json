@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "date": "2026-11-22",
+  "status": "passed",
+  "local_references": {
+    "htmlFiles": 22,
+    "cssFiles": 4,
+    "htmlReferences": 474,
+    "inlineStyleUrls": 0,
+    "cssUrls": 0,
+    "redirectTargets": 3,
+    "catalogEntries": 8,
+    "catalogPaths": 79,
+    "svgFiles": 49,
+    "svgExternalReferences": 0,
+    "broken": [],
+    "duplicateIds": [],
+    "badFragments": [],
+    "external": []
+  },
+  "syntax": {
+    "jsCount": 46,
+    "jsFailures": [],
+    "jsonCount": 8,
+    "jsonFailures": []
+  },
+  "artifact_integrity": {
+    "counts": {
+      "svg": 49,
+      "png": 67,
+      "jpg": 0,
+      "jpeg": 0,
+      "gif": 0,
+      "webp": 0,
+      "pdf": 2,
+      "tai-lieu/doi-chieu-giao-trinh.pdf_pages": 9,
+      "tai-lieu/bo-hinh-doi-chieu.pdf_pages": 26
+    },
+    "errors": []
+  },
+  "scope": "Static dependency, syntax, SVG, image and PDF validation; runtime uses simulated DOM/WebGL. No actual browser GPU or touch test."
+}

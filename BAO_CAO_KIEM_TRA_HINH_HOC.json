@@ -1,0 +1,77 @@
+{
+  "models": [
+    {
+      "model": 1,
+      "numericalGeometryUnchanged": true,
+      "boundsUnchanged": true,
+      "frontPositionsChecked": 13,
+      "sidePositionsChecked": 1,
+      "modifiedTechnicalHatching": []
+    },
+    {
+      "model": 2,
+      "numericalGeometryUnchanged": true,
+      "boundsUnchanged": true,
+      "frontPositionsChecked": 13,
+      "sidePositionsChecked": 1,
+      "modifiedTechnicalHatching": []
+    },
+    {
+      "model": 3,
+      "numericalGeometryUnchanged": true,
+      "boundsUnchanged": true,
+      "frontPositionsChecked": 13,
+      "sidePositionsChecked": 1,
+      "modifiedTechnicalHatching": []
+    },
+    {
+      "model": 4,
+      "numericalGeometryUnchanged": true,
+      "boundsUnchanged": true,
+      "frontPositionsChecked": 13,
+      "sidePositionsChecked": 1,
+      "modifiedTechnicalHatching": [
+        4,
+        8,
+        9
+      ]
+    },
+    {
+      "model": 5,
+      "numericalGeometryUnchanged": true,
+      "boundsUnchanged": true,
+      "frontPositionsChecked": 13,
+      "sidePositionsChecked": 1,
+      "modifiedTechnicalHatching": []
+    },
+    {
+      "model": 6,
+      "numericalGeometryUnchanged": true,
+      "boundsUnchanged": true,
+      "frontPositionsChecked": 13,
+      "sidePositionsChecked": 1,
+      "modifiedTechnicalHatching": []
+    },
+    {
+      "model": 7,
+      "numericalGeometryUnchanged": true,
+      "boundsUnchanged": true,
+      "frontPositionsChecked": 13,
+      "sidePositionsChecked": 1,
+      "modifiedTechnicalHatching": []
+    },
+    {
+      "model": 8,
+      "numericalGeometryUnchanged": true,
+      "boundsUnchanged": true,
+      "frontPositionsChecked": 13,
+      "sidePositionsChecked": 1,
+      "modifiedTechnicalHatching": []
+    }
+  ],
+  "frontSamplesChecked": 104,
+  "sideSamplesChecked": 8,
+  "physicalCoordinatesNormalsEdgesPolygonsVolumesAndAreasChanged": false,
+  "model08SourceFile": "nguon_goc/2.01.03A.stp",
+  "model08CorrectExerciseCode": "2.01.03B"
+}

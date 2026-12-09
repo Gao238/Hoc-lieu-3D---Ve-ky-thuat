@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 588" role="img"><title>Mẫu 01 · Bài 2.01.03(a) · B–B · X = 44 mm · hình cắt toàn phần</title><defs>
+  <pattern id="sectionHatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><path d="M0 0V10" stroke="#111" stroke-width=".85"/></pattern>
+ </defs><style>
+  .section-visible{fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .section-cut-guide{fill:none;stroke:#333;stroke-width:1.15;stroke-dasharray:16 4 2 4}
+  .section-cut-end{fill:none;stroke:#111;stroke-width:3.1}
+  .section-marker{font:italic 17px Arial,sans-serif;fill:#111}
+  .section-view-title{font:italic 18px Arial,sans-serif;fill:#111}
+  .section-annotation{font:13px Arial,sans-serif;fill:#536474}
+  .section-projection-guide{fill:none;stroke:#3184a7;stroke-width:.9;stroke-dasharray:5 4}
+ </style><rect width="592" height="588" fill="#fff"/>
+ 
+ <g data-section-view="cut"><text x="445" y="43" text-anchor="middle" class="section-view-title">Hình cắt cạnh B–B</text><text x="445" y="65" text-anchor="middle" class="section-annotation">X = 44 mm</text><path d="M460.34,326.97 L460.34,298.94 M460.34,326.97 L493.58,326.97 M493.58,326.97 L493.58,298.94 M429.66,298.94 L429.66,326.97 M429.66,326.97 L396.42,326.97 M396.42,298.94 L396.42,326.97" class="section-visible" stroke="#101010"/><path d="M460.34,298.85 L460.34,288.62 L429.66,288.62 L429.66,298.85 L396.42,298.85 L396.42,217.03 L493.58,217.03 L493.58,298.85 Z " fill="#fff" fill-rule="evenodd"/><path d="M460.34,298.85 L460.34,288.62 L429.66,288.62 L429.66,298.85 L396.42,298.85 L396.42,217.03 L493.58,217.03 L493.58,298.85 Z " fill="url(#sectionHatch)" fill-rule="evenodd"/><path d="M460.34,298.85 L460.34,288.62 L429.66,288.62 L429.66,298.85 L396.42,298.85 L396.42,217.03 L493.58,217.03 L493.58,298.85 Z " fill="none" stroke="#111" stroke-width="2.15"/></g><g data-section-view="reference"><text x="145" y="43" text-anchor="middle" class="section-view-title">Hình chiếu đứng · vết B–B</text><path d="M93.86,298.85 L196.14,298.85 M183.35,217.03 L257.50,326.97 M32.50,326.97 L106.65,217.03 M196.14,326.97 L196.14,298.85 M93.86,326.97 L32.50,326.97 M93.86,298.85 L93.86,326.97 M196.14,298.85 L93.86,298.85 M257.50,326.97 L196.14,326.97 M106.65,217.03 L183.35,217.03" class="section-visible" stroke="#101010"/><path d="M145 199.0284090909091V344.9715909090909" class="section-cut-guide"/>
+   <path d="M145 199.0284090909091v18 M145 326.9715909090909v18 M145 207.0284090909091h30 M145 336.9715909090909h30" class="section-cut-end"/>
+   <path d="M175 207.0284090909091l-11 -5v10Z M175 336.9715909090909l-11 -5v10Z" fill="#111"/>
+   <text x="180" y="203.0284090909091" class="section-marker">B</text><text x="180" y="326.9715909090909" class="section-marker">B</text></g>
+ <text x="296" y="554" text-anchor="middle" class="section-annotation">Hai hình cùng tỷ lệ · Dóng theo chiều cao</text>
+ <text x="296" y="575" text-anchor="middle" class="section-annotation">Gạch nét mảnh: vật liệu cắt · Nét liền đậm: đường bao thấy</text></svg>

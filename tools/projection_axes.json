@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "units": "mm",
+  "coordinate_basis": {
+    "dung": [
+      "X",
+      "-Y"
+    ],
+    "bang": [
+      "X",
+      "Z"
+    ],
+    "canh": [
+      "Z",
+      "-Y"
+    ]
+  },
+  "basis_note": "Screen-oriented physical coordinates, before centering/scaling. Do not confuse -Y with model Y. Match source model bounding box centre in the same basis.",
+  "verification": "Cylinder radii, locations and axis directions read directly from supplied STEP using OCP BRepAdaptor_Surface.Cylinder().",
+  "rendering_rules": [
+    "Draw these thin chain lines before hidden and visible edges; visible outlines take precedence where coincident.",
+    "Extend each endpoint by extension_mm along its line direction; endpoints below delimit the actual feature/body extent.",
+    "For M08 top view, replace/deduplicate the existing two centre lines instead of drawing duplicate lines.",
+    "These are axes of verified cylindrical geometry, not inferred axes of symmetry of arbitrary objects.",
+    "No line described here changes object boundaries, holes, or dimensions."
+  ],
+  "models": {
+    "03": {
+      "exercise_code": "2.01.01B",
+      "source_file": "nguon_goc/2.01.01B.stp",
+      "cylinder_face_indices": [
+        4
+      ],
+      "radii_mm": [
+        10
+      ],
+      "axis_point_xyz": [
+        0,
+        16,
+        -15
+      ],
+      "axis_direction_xyz": [
+        1,
+        0,
+        0
+      ],
+      "views": {
+        "dung": [
+          {
+            "id": "cylinder_axis",
+            "points": [
+              [
+                0,
+                -16
+              ],
+              [
+                42,
+                -16
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ],
+        "bang": [
+          {
+            "id": "cylinder_axis",
+            "points": [
+              [
+                0,
+                -15
+              ],
+              [
+                42,
+                -15
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ],
+        "canh": [
+          {
+            "id": "arc_centre_horizontal",
+            "points": [
+              [
+                -25,
+                -16
+              ],
+              [
+                -5,
+                -16
+              ]
+            ],
+            "extension_mm": 2
+          },
+          {
+            "id": "arc_centre_vertical",
+            "points": [
+              [
+                -15,
+                -26
+              ],
+              [
+                -15,
+                0
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ]
+      },
+      "note": "R10 half-cylinder runs along X. Side view exposes its semicircular profile; centre is Z=-15,Y=16. Centre lines may coincide with portions of the diameter outline, which must remain solid."
+    },
+    "04": {
+      "exercise_code": "2.01.01C",
+      "source_file": "nguon_goc/2.01.01C.stp",
+      "cylinder_face_indices": [
+        1,
+        3,
+        13,
+        16
+      ],
+      "radii_mm": [
+        25,
+        35
+      ],
+      "axis_point_xyz": [
+        50,
+        0,
+        -17
+      ],
+      "axis_direction_xyz": [
+        0,
+        1,
+        0
+      ],
+      "views": {
+        "dung": [
+          {
+            "id": "coaxial_boss_flange",
+            "points": [
+              [
+                50,
+                -80
+              ],
+              [
+                50,
+                0
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ],
+        "bang": [
+          {
+            "id": "circle_centre_x",
+            "points": [
+              [
+                15,
+                -17
+              ],
+              [
+                85,
+                -17
+              ]
+            ],
+            "extension_mm": 3
+          },
+          {
+            "id": "circle_centre_z",
+            "points": [
+              [
+                50,
+                -52
+              ],
+              [
+                50,
+                18
+              ]
+            ],
+            "extension_mm": 3
+          }
+        ],
+        "canh": [
+          {
+            "id": "coaxial_boss_flange",
+            "points": [
+              [
+                -17,
+                -80
+              ],
+              [
+                -17,
+                0
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ]
+      },
+      "note": "R25 boss and R35 flange share the Y-axis through X=50,Z=-17. Top crossing lines locate both circular features; the rectangular supporting extensions are not used to infer an additional axis."
+    },
+    "06": {
+      "exercise_code": "2.01.02B",
+      "source_file": "nguon_goc/2.01.02B.stp",
+      "cylinder_face_indices": [
+        5,
+        7
+      ],
+      "radii_mm": [
+        10,
+        16
+      ],
+      "axis_point_xyz": [
+        25,
+        13,
+        0
+      ],
+      "axis_direction_xyz": [
+        0,
+        0,
+        -1
+      ],
+      "views": {
+        "dung": [
+          {
+            "id": "circular_feature_centre_x",
+            "points": [
+              [
+                9,
+                -13
+              ],
+              [
+                41,
+                -13
+              ]
+            ],
+            "extension_mm": 2
+          },
+          {
+            "id": "circular_feature_centre_y",
+            "points": [
+              [
+                25,
+                -29
+              ],
+              [
+                25,
+                0
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ],
+        "bang": [
+          {
+            "id": "through_axis",
+            "points": [
+              [
+                25,
+                -31
+              ],
+              [
+                25,
+                0
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ],
+        "canh": [
+          {
+            "id": "through_axis",
+            "points": [
+              [
+                -31,
+                -13
+              ],
+              [
+                0,
+                -13
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ]
+      },
+      "note": "R10 opening and R16 exterior arc are coaxial along Z, centred at X=25,Y=13. The opening is interrupted by a bottom slot; this does not move the circle centre."
+    },
+    "07": {
+      "exercise_code": "2.01.02C",
+      "source_file": "nguon_goc/2.01.02C.stp",
+      "cylinder_face_indices": [
+        5,
+        27
+      ],
+      "radii_mm": [
+        20
+      ],
+      "axis_point_xyz": [
+        45,
+        70,
+        0
+      ],
+      "axis_direction_xyz": [
+        0,
+        0,
+        -1
+      ],
+      "views": {
+        "dung": [
+          {
+            "id": "trough_centre_x",
+            "points": [
+              [
+                25,
+                -70
+              ],
+              [
+                65,
+                -70
+              ]
+            ],
+            "extension_mm": 2
+          },
+          {
+            "id": "trough_centre_y",
+            "points": [
+              [
+                45,
+                -70
+              ],
+              [
+                45,
+                0
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ],
+        "bang": [
+          {
+            "id": "trough_axis",
+            "points": [
+              [
+                45,
+                -56
+              ],
+              [
+                45,
+                -8
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ],
+        "canh": [
+          {
+            "id": "trough_axis",
+            "points": [
+              [
+                -56,
+                -70
+              ],
+              [
+                -8,
+                -70
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ]
+      },
+      "note": "The R20 concave saddle centre is X=45,Y=70, not Y=50 (the bottom of the trough). There are two coaxial saddle surfaces in Z=[-56,-40] and [-24,-8]. At Y=70 some centre-line portions coincide with visible top lands; visible lines win."
+    },
+    "08": {
+      "exercise_code": "2.01.03B",
+      "source_file": "nguon_goc/2.01.03A.stp",
+      "cylinder_face_indices": [
+        7
+      ],
+      "radii_mm": [
+        22
+      ],
+      "axis_point_xyz": [
+        23,
+        7,
+        -22
+      ],
+      "axis_direction_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "views": {
+        "dung": [
+          {
+            "id": "cylinder_axis",
+            "points": [
+              [
+                23,
+                -49
+              ],
+              [
+                23,
+                0
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ],
+        "bang": [
+          {
+            "id": "circle_centre_x",
+            "points": [
+              [
+                1,
+                -22
+              ],
+              [
+                45,
+                -22
+              ]
+            ],
+            "extension_mm": 2
+          },
+          {
+            "id": "circle_centre_z",
+            "points": [
+              [
+                23,
+                -44
+              ],
+              [
+                23,
+                0
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ],
+        "canh": [
+          {
+            "id": "cylinder_axis",
+            "points": [
+              [
+                -22,
+                -49
+              ],
+              [
+                -22,
+                0
+              ]
+            ],
+            "extension_mm": 2
+          }
+        ]
+      },
+      "note": "R22 cylinder has Y-axis through X=23,Z=-22. The source STEP filename is A although the textbook exercise is (b). Top-view centre lines are already present in the supplied drawing; preserve or replace them once only."
+    }
+  }
+}

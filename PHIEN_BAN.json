@@ -1,0 +1,14 @@
+{
+  "version": "2.2.0",
+  "release_date": "2026-12-09",
+  "entrypoint": "index.html",
+  "models": 8,
+  "topics": 2,
+  "projection_sheets": 8,
+  "default_section_sheets": 16,
+  "front_cut_positions_per_model": 13,
+  "source_excerpt_pages": 9,
+  "reference_pack_pages": 26,
+  "requires_network": false,
+  "base_version": "2.1.0"
+}

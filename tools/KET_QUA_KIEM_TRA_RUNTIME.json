@@ -1,0 +1,499 @@
+{
+  "scope": "Node vm with a DOM fixture, WebGL stub; not browser/GPU or layout verification",
+  "projection": [
+    {
+      "sample": "01",
+      "renderer": "normal",
+      "passed": true,
+      "drawCalls": 22
+    },
+    {
+      "sample": "01",
+      "renderer": "null",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "01",
+      "renderer": "compile",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "01",
+      "renderer": "link",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "02",
+      "renderer": "normal",
+      "passed": true,
+      "drawCalls": 22
+    },
+    {
+      "sample": "02",
+      "renderer": "null",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "02",
+      "renderer": "compile",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "02",
+      "renderer": "link",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "03",
+      "renderer": "normal",
+      "passed": true,
+      "drawCalls": 22
+    },
+    {
+      "sample": "03",
+      "renderer": "null",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "03",
+      "renderer": "compile",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "03",
+      "renderer": "link",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "04",
+      "renderer": "normal",
+      "passed": true,
+      "drawCalls": 22
+    },
+    {
+      "sample": "04",
+      "renderer": "null",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "04",
+      "renderer": "compile",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "04",
+      "renderer": "link",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "05",
+      "renderer": "normal",
+      "passed": true,
+      "drawCalls": 22
+    },
+    {
+      "sample": "05",
+      "renderer": "null",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "05",
+      "renderer": "compile",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "05",
+      "renderer": "link",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "06",
+      "renderer": "normal",
+      "passed": true,
+      "drawCalls": 22
+    },
+    {
+      "sample": "06",
+      "renderer": "null",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "06",
+      "renderer": "compile",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "06",
+      "renderer": "link",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "07",
+      "renderer": "normal",
+      "passed": true,
+      "drawCalls": 22
+    },
+    {
+      "sample": "07",
+      "renderer": "null",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "07",
+      "renderer": "compile",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "07",
+      "renderer": "link",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "08",
+      "renderer": "normal",
+      "passed": true,
+      "drawCalls": 22
+    },
+    {
+      "sample": "08",
+      "renderer": "null",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "08",
+      "renderer": "compile",
+      "passed": true,
+      "drawCalls": 0
+    },
+    {
+      "sample": "08",
+      "renderer": "link",
+      "passed": true,
+      "drawCalls": 0
+    }
+  ],
+  "section": [
+    {
+      "sample": "01",
+      "renderer": "normal",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -19,
+      "drawCalls": 185
+    },
+    {
+      "sample": "01",
+      "renderer": "null",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -19,
+      "drawCalls": 0
+    },
+    {
+      "sample": "01",
+      "renderer": "compile",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -19,
+      "drawCalls": 0
+    },
+    {
+      "sample": "01",
+      "renderer": "link",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -19,
+      "drawCalls": 0
+    },
+    {
+      "sample": "02",
+      "renderer": "normal",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -17.5,
+      "drawCalls": 189
+    },
+    {
+      "sample": "02",
+      "renderer": "null",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -17.5,
+      "drawCalls": 0
+    },
+    {
+      "sample": "02",
+      "renderer": "compile",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -17.5,
+      "drawCalls": 0
+    },
+    {
+      "sample": "02",
+      "renderer": "link",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -17.5,
+      "drawCalls": 0
+    },
+    {
+      "sample": "03",
+      "renderer": "normal",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 9,
+      "defaultZ": -7.86,
+      "drawCalls": 189
+    },
+    {
+      "sample": "03",
+      "renderer": "null",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 9,
+      "defaultZ": -7.86,
+      "drawCalls": 0
+    },
+    {
+      "sample": "03",
+      "renderer": "compile",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 9,
+      "defaultZ": -7.86,
+      "drawCalls": 0
+    },
+    {
+      "sample": "03",
+      "renderer": "link",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 9,
+      "defaultZ": -7.86,
+      "drawCalls": 0
+    },
+    {
+      "sample": "04",
+      "renderer": "normal",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -17,
+      "drawCalls": 204
+    },
+    {
+      "sample": "04",
+      "renderer": "null",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -17,
+      "drawCalls": 0
+    },
+    {
+      "sample": "04",
+      "renderer": "compile",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -17,
+      "drawCalls": 0
+    },
+    {
+      "sample": "04",
+      "renderer": "link",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -17,
+      "drawCalls": 0
+    },
+    {
+      "sample": "05",
+      "renderer": "normal",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -20,
+      "drawCalls": 189
+    },
+    {
+      "sample": "05",
+      "renderer": "null",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -20,
+      "drawCalls": 0
+    },
+    {
+      "sample": "05",
+      "renderer": "compile",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -20,
+      "drawCalls": 0
+    },
+    {
+      "sample": "05",
+      "renderer": "link",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -20,
+      "drawCalls": 0
+    },
+    {
+      "sample": "06",
+      "renderer": "normal",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -15.5,
+      "drawCalls": 189
+    },
+    {
+      "sample": "06",
+      "renderer": "null",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -15.5,
+      "drawCalls": 0
+    },
+    {
+      "sample": "06",
+      "renderer": "compile",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -15.5,
+      "drawCalls": 0
+    },
+    {
+      "sample": "06",
+      "renderer": "link",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -15.5,
+      "drawCalls": 0
+    },
+    {
+      "sample": "07",
+      "renderer": "normal",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -32,
+      "drawCalls": 189
+    },
+    {
+      "sample": "07",
+      "renderer": "null",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -32,
+      "drawCalls": 0
+    },
+    {
+      "sample": "07",
+      "renderer": "compile",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -32,
+      "drawCalls": 0
+    },
+    {
+      "sample": "07",
+      "renderer": "link",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 6,
+      "defaultZ": -32,
+      "drawCalls": 0
+    },
+    {
+      "sample": "08",
+      "renderer": "normal",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 9,
+      "defaultZ": -11.5,
+      "drawCalls": 189
+    },
+    {
+      "sample": "08",
+      "renderer": "null",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 9,
+      "defaultZ": -11.5,
+      "drawCalls": 0
+    },
+    {
+      "sample": "08",
+      "renderer": "compile",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 9,
+      "defaultZ": -11.5,
+      "drawCalls": 0
+    },
+    {
+      "sample": "08",
+      "renderer": "link",
+      "passed": true,
+      "frontSlices": 13,
+      "defaultIndex": 9,
+      "defaultZ": -11.5,
+      "drawCalls": 0
+    }
+  ],
+  "summary": {
+    "projectionCases": 32,
+    "sectionCases": 32,
+    "sliceTransitions": 416,
+    "exportedSvgFigures": 19,
+    "rendererConditions": [
+      "normal stub",
+      "no WebGL",
+      "shader compile failure",
+      "program link failure"
+    ]
+  }
+}

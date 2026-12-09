@@ -1,0 +1,68 @@
+BÁO CÁO HOÀN THIỆN – HỌC LIỆU 3D 8 MẪU
+Phiên bản 2.0 – 22/11/2026
+
+1. NHẬN DIỆN VÀ NỘI DUNG
+- Tách mã bài tập trong sách khỏi tên tệp STEP/STL; Mẫu 08 là 2.01.03(b).
+- Metadata thư viện và từng bài lấy từ lesson_catalog.js, models.json đồng bộ.
+- Kích thước ghi rõ Dài × Cao × Sâu. Thêm mục tiêu, hai câu hỏi cho từng
+  chuyên đề ở mỗi mẫu, bảng tự kiểm, hướng dẫn và tài liệu nguồn offline.
+- Dùng hình đối chiếu thay cho cách gọi đáp án đầy đủ khi chưa có ghi kích thước.
+- Các tên HTML cũ chuyển về một trang chính, không còn bản sao duy trì riêng.
+
+2. HÌNH BIỂU DIỄN
+- 8 bản tổng hợp ba hình chiếu được dựng lại bằng SVG cùng tỷ lệ và căn đúng.
+- Mẫu 01 có ba hình vector tái xuất từ các cạnh của mô hình, xét che khuất
+  bằng phép chiếu tam giác và chiều sâu; giữ nguyên hình học vật thể.
+- Bổ sung 20 đoạn đường tâm của Mẫu 03/04/06/07/08 từ trục mặt trụ
+  đọc trực tiếp trong STEP. Nét thấy được ưu tiên khi trùng đường tâm.
+- 16 cặp hình cắt A–A/B–B dùng cùng tỷ lệ, có tọa độ mặt phẳng trên hình,
+  tùy chọn đường dóng, nhãn A–A/B–B và mô tả trợ năng đồng bộ.
+- Nút mặt phẳng mặc định lấy đúng dữ liệu; Mẫu 03 Z=−7,86, Mẫu 08 Z=−11,5 mm.
+- Phần giữ/bỏ được diễn đạt tương đối với Z₀/X₀, không nhầm dấu tọa độ.
+
+3. QUY ƯỚC GÂN
+- Mẫu 04 có hai dải tăng cứng dày 8 mm ngoài thân trụ R25, thuộc
+  Z=[−34,−26] và Z=[−8,0], từ Y=20 đến Y=40.
+- Bỏ gạch chỉ vùng gân bị cắt dọc tại A–A chỉ số 4, 8, 9 (đánh số từ 0),
+  tương ứng Z=−28,33333; −5,66667; 0 mm. Phần thân và đế giữ gạch.
+- Lớp trắng của vật liệu thật vẫn che đường phía sau; không sinh thêm nét
+  phân chia giả giữa vùng gân bỏ gạch với phần thân.
+- Mặt phẳng mặc định Z=−17 đi qua rãnh giữa; không cần bỏ gạch gân tại đây.
+- Mẫu 07: thành 16 mm mang rãnh R20 là phần thân đỡ, không tự coi là gân.
+- Mẫu 05: khối có mặt nghiêng là thân vật thể, không tự bỏ gạch chỉ vì nghiêng.
+- Dữ liệu vật lý 3D, tọa độ, pháp tuyến, cạnh, thể tích, diện tích thật và
+  112 bộ polygon vật liệu được giữ nguyên. Chỉ lớp gạch quy ước được bổ sung.
+- Cơ sở đối chiếu: giáo trình Tập một, trang 41, 47 (Hình 3-32), 49;
+  tham khảo TCVN 8-40:2003 và TCVN 8-44:2003. Không gắn nhãn chứng nhận tiêu chuẩn.
+
+4. TƯƠNG TÁC VÀ KHẢ NĂNG SỬ DỤNG
+- Tự luyện ẩn cả hình đơn và bộ ba; đổi trạng thái bài sẽ ẩn hình mới.
+- Đổi A–A/B–B, đổi mặt phẳng, về mặc định hoặc chạy hoạt cảnh đều xử lý
+  trạng thái ẩn/hiện nhất quán. Mở hình đối chiếu dừng hoạt cảnh.
+- Không có WebGL/lỗi shader/lỗi liên kết/mất ngữ cảnh vẫn xem được 2D;
+  khung thay thế không làm lộ hình cắt đang ẩn trong Tự luyện.
+- Đổi B–B đặt góc quan sát phù hợp từ phía −X.
+- Tìm số mẫu khớp chính xác; tìm tiếng Việt không dấu và mã bài đều được.
+- Hộp xem lớn quản lý focus, Tab/Shift+Tab/Escape; in chỉ dùng hình đang mở.
+- Giữ nguyên mô hình nguồn, có đường dẫn gốc và trích đoạn sách để đối chiếu.
+
+5. KIỂM CHỨNG VÀ GIỚI HẠN
+- 32 ca hình chiếu + 32 ca hình cắt, gồm 4 điều kiện renderer mỗi mẫu.
+- 416 lần đổi vị trí A–A trong kiểm tra runtime, cùng kiểm tra cả hai hướng.
+- 104 vị trí A–A + 8 vị trí B–B được đối chiếu bảo toàn hình học.
+- Các hình SVG xuất được render bằng Inkscape; PDF được render lại để xem.
+- Kiểm tra tệp liên kết, ID, cú pháp JavaScript, metadata và tính toàn vẹn ZIP.
+- Runtime dùng DOM/WebGL mô phỏng. Chromium bị môi trường chặn khi khởi chạy;
+  chưa có kiểm tra GPU/cảm ứng/bố cục bằng trình duyệt thật trong môi trường này.
+- Các tệp nguồn cũ trong ZIP đầu vào được giữ ở bản gốc người dùng đã gửi;
+  bản xuất này loại các ảnh xem trước/báo cáo trung gian không còn dùng để tránh nhầm.
+
+6. TÀI LIỆU KÈM THEO
+- tai-lieu/bo-hinh-doi-chieu.pdf: 26 trang dùng đối chiếu và in.
+- tai-lieu/doi-chieu-giao-trinh.pdf: 9 trang trích nguồn đã được cung cấp.
+- BAO_CAO_QUY_UOC_HINH_CAT.json: vùng gân và kiểm tra phân hoạch diện tích.
+- BAO_CAO_KIEM_TRA_HINH_HOC.json: kết quả bảo toàn dữ liệu vật lý.
+- tools/KET_QUA_KIEM_TRA_RUNTIME.json: các ca runtime và điều kiện kiểm thử.
+- tools/KET_QUA_KIEM_TRA_DONG_GOI.json: đường dẫn, cú pháp và tệp ảnh/PDF.
+- tools/projection_scale_checks.json: cùng tỷ lệ giữa ba hình chiếu.
+- tools/projection_axes.json: trục mặt trụ nguồn và đường tâm được bổ sung.

@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+:root{--blue:#0c659c;--navy:#0c4974;--pale:#eaf4fa;--ink:#173650;--line:#d5e4ee;--gold:#d78a25}
+body{margin:0;background:#f4f8fc;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.wrap{width:min(1800px,98%);margin:0 auto;padding-bottom:24px}
+.hero{background:linear-gradient(115deg,#104e7c,#096aa7);color:white;text-align:center;border-radius:14px;margin:10px 0;padding:15px 14px}
+.hero h1{font-size:clamp(21px,2.25vw,32px);line-height:1.25;margin:0 0 7px;font-weight:800}.hero p{margin:0;font-size:15px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;flex-wrap:wrap}
+.btn{border:1px solid #b9d4e5;border-radius:9px;padding:10px 13px;background:white;color:#0b4c78;text-decoration:none;font-size:14px;font-weight:700;cursor:pointer;display:inline-block}
+.btn:hover{background:#e9f4fb}.btn.primary{background:#126da4;color:white;border-color:#126da4}.btn:focus-visible,.tabs button:focus-visible{outline:3px solid #d68b27;outline-offset:2px}
+.chip{display:inline-block;background:#e4f2fb;padding:8px 12px;border-radius:99px;font-weight:700;font-size:13px;margin:3px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.tabs button{min-height:49px;background:#096aa7;color:white;border:0;border-radius:10px;font-size:clamp(12px,1.1vw,16px);font-weight:800;cursor:pointer;padding:8px}
+.tabs button.active{background:#0a4168}.tabs button:hover{filter:brightness(.94)}
+.workspace{display:grid;grid-template-columns:minmax(180px,245px) minmax(390px,1fr) minmax(310px,400px);gap:12px;align-items:stretch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;box-shadow:0 2px 8px rgba(27,63,89,.04)}
+.panel h2{background:var(--pale);font-size:17px;line-height:1.25;margin:0;padding:15px 10px;text-align:center}
+.ref{min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.ref img{width:100%;height:auto;max-height:450px;object-fit:contain}
+.ref-note{font-size:12px;color:#627e91;line-height:1.5;text-align:center;padding:0 10px 12px}
+.canvas-wrap{height:540px;position:relative;background:linear-gradient(#e9eef3,#fafcfe);touch-action:none}
+#cadCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#cadCanvas:active{cursor:grabbing}
+.badge{position:absolute;right:12px;top:12px;background:#175b86;color:#fff;border-radius:30px;font-size:13px;font-weight:800;padding:9px 12px;pointer-events:none}
+.axis{position:absolute;left:13px;bottom:12px;border-radius:8px;background:#ffffffc7;color:#355a71;font-size:12px;padding:7px 9px;pointer-events:none}
+.canvas-help{padding:10px 12px;border-top:1px solid #e5edf3;text-align:center;font-size:12px;color:#55768d}
+.controls{border-top:1px solid #e1e9f0;padding:12px 15px;background:#fbfdff}
+.controls label{font-size:14px;font-weight:700;display:block;margin-bottom:10px}
+.range-row{display:flex;gap:10px;align-items:center}.range-row input[type=range]{flex:1;accent-color:#d78a25;min-width:80px}.position{font-size:13px;font-weight:800;color:#85510e;white-space:nowrap;background:#fff0d7;padding:7px 10px;border-radius:8px}
+.note-small{font-size:12px;color:#647d8e;line-height:1.45;margin:8px 0 0}
+.right-inner{padding:12px 15px;min-height:580px;display:flex;flex-direction:column}
+.result-heading{font-weight:800;text-align:center;color:#175b86;margin:8px 0 6px}
+#sectionDrawing{width:100%;height:auto;max-height:none;background:white;border:1px solid #e0e9ef;border-radius:10px;display:block}
+.section-note{margin:8px 0 0;font-size:13px;color:#536d7c;line-height:1.5}
+.state-panel{padding:20px 12px;min-height:350px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;color:#516d7f;line-height:1.65}
+.state-panel strong{color:#0b4e7a}.state-panel .symbol{font-size:48px;color:#ce8b34;font-weight:800}
+#answerPanel[hidden],#hintPanel[hidden],#practicePanel[hidden],#answerDetails[hidden]{display:none}
+.lesson-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}
+.lesson-info>div{border:1px solid #dbe7ee;background:white;border-radius:10px;padding:14px;line-height:1.55;font-size:13px}
+.lesson-info strong{color:#0a5e94;display:block;font-size:14px;margin-bottom:5px}
+.footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.section-label{font-size:13px;text-align:center;font-weight:700;color:#5c6c7b;margin-top:8px}
+@media(max-width:1250px){.workspace{grid-template-columns:210px minmax(340px,1fr) 320px}.canvas-wrap{height:490px}.ref{min-height:490px}}
+@media(max-width:980px){.workspace{grid-template-columns:minmax(180px,240px) 1fr}.projection-panel{grid-column:1/-1}.right-inner{min-height:300px}.ref,.canvas-wrap{min-height:440px;height:440px}.tabs{grid-template-columns:repeat(3,1fr)}.lesson-info{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap{width:98%}.workspace{display:flex;flex-direction:column}.ref{height:auto;min-height:0;max-height:260px}.ref img{max-height:180px}.canvas-wrap{height:380px;min-height:380px}.tabs{grid-template-columns:repeat(2,1fr)}.tabs button:last-child{grid-column:1/-1}.right-inner{min-height:0}.toolbar{justify-content:center}.hero{padding:12px 8px}.lesson-info{gap:8px}}
+
+#sectionDrawing{width:100%;max-height:none;aspect-ratio:560/770;}
+.technical-legend{font-size:12px;line-height:1.5;color:#536d7c;padding-top:5px}
+
+.technical-review-note{margin:12px 0 0;padding:12px 16px;border:1px solid #d5e3ed;background:#fff;border-radius:10px;font-size:13px;line-height:1.55;color:#39546b}
+
+/* Font giao diện Unicode, tự có trong Windows/macOS/Android, offline tuyệt đối */
+html,body,button,input,select,textarea,a,label,p,span,div,h1,h2,h3,h4{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important}
+button,input,select{font:inherit}
+
+.half-choose{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;margin:10px 0;background:white;border:1px solid #d5e4ee;border-radius:12px}
+.half-label{font-weight:800;color:#2b526e;font-size:13px;margin-right:2px}.half-btn{border-radius:10px;border:1px solid #bed8e8;background:#f5fafc;color:#18527b;font-weight:700;font-size:13px;padding:10px 13px;cursor:pointer}.half-btn.selected{background:#0c6094;color:white;border-color:#0c6094}.half-verify{color:#6b7482;font-size:12px;flex:1;min-width:200px}
+@media(max-width:640px){.half-choose{align-items:stretch}.half-btn{flex:1;min-width:135px}}
+
+/* Bốn dạng hình cắt, tách hướng nhìn và phương pháp biểu diễn. */
+.cut-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:11px;background:#fff;border:1px solid #d5e4ee;border-radius:12px;margin:10px 0}
+.cut-modes .cut-btn{padding:11px 8px;min-height:52px;border:1px solid #bdd7e7;border-radius:9px;background:#f5faff;color:#144768;font-weight:750;cursor:pointer;text-align:center;line-height:1.35}
+.cut-modes .cut-btn.selected{background:#0c6094;border-color:#0c6094;color:#fff}
+.cut-modes .cut-btn:focus-visible{outline:3px solid #e1a545;outline-offset:2px}
+.cut-summary{padding:0 4px 7px;font-size:13px;color:#4d6778;line-height:1.45}
+@media(max-width:1050px){.cut-modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cut-modes{grid-template-columns:1fr 1fr}.cut-modes .cut-btn{font-size:12px}}
+
+/* Hai hướng hình cắt toàn phần; ẩn hoàn toàn chế độ bán phần */
+.cut-modes-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.cut-modes-two .cut-btn{min-height:62px;}
+@media(max-width:650px){.cut-modes-two{grid-template-columns:1fr;}}
+
+/* RELEASE_LAYOUT_OVERRIDES */
+
+/* Khung SVG theo đúng viewBox; không kéo thành bố cục chân dung. */
+#sectionDrawing{aspect-ratio:592/588;width:100%;height:auto;max-height:none}
+.range-row{flex-wrap:wrap}.range-row input[type=range]{min-width:120px}.range-row .position{font-variant-numeric:tabular-nums}
+@media(min-width:981px) and (max-width:1160px){.workspace{grid-template-columns:180px minmax(0,1fr) 310px}}
+@media(max-width:640px){.range-row{gap:8px}.range-row input[type=range]{flex-basis:100%}.canvas-wrap{height:350px;min-height:350px}.toolbar>div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.ref-note{text-align:left}.section-note{font-size:12px}.controls{padding:12px}}

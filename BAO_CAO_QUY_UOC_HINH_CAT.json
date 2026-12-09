@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "scope": "8 models, 104 A-A positions, 8 B-B positions",
+  "models": [
+    {
+      "model": 1,
+      "modifiedFrontSamples": [],
+      "sideConventionApplied": false
+    },
+    {
+      "model": 2,
+      "modifiedFrontSamples": [],
+      "sideConventionApplied": false
+    },
+    {
+      "model": 3,
+      "modifiedFrontSamples": [],
+      "sideConventionApplied": false
+    },
+    {
+      "model": 4,
+      "modifiedFrontSamples": [
+        {
+          "index": 4,
+          "z": -28.33333,
+          "physicalArea": 4490.0,
+          "displayHatchedArea": 3728.007797,
+          "longitudinalRibArea": 761.992203,
+          "bossXBoundaries": [
+            27.716472,
+            72.283528
+          ]
+        },
+        {
+          "index": 8,
+          "z": -5.66667,
+          "physicalArea": 4490.0,
+          "displayHatchedArea": 3728.007797,
+          "longitudinalRibArea": 761.992203,
+          "bossXBoundaries": [
+            27.716472,
+            72.283528
+          ]
+        },
+        {
+          "index": 9,
+          "z": 0.0,
+          "physicalArea": 4490.0,
+          "displayHatchedArea": 3569.878778,
+          "longitudinalRibArea": 920.121222,
+          "bossXBoundaries": [
+            31.669697,
+            68.330303
+          ]
+        }
+      ],
+      "sideConventionApplied": false
+    },
+    {
+      "model": 5,
+      "modifiedFrontSamples": [],
+      "sideConventionApplied": false
+    },
+    {
+      "model": 6,
+      "modifiedFrontSamples": [],
+      "sideConventionApplied": false
+    },
+    {
+      "model": 7,
+      "modifiedFrontSamples": [],
+      "sideConventionApplied": false
+    },
+    {
+      "model": 8,
+      "modifiedFrontSamples": [],
+      "sideConventionApplied": false
+    }
+  ],
+  "validation": {
+    "physicalPolygonDataEdited": false,
+    "conventionPolygonsAreSubsetsOfPhysicalMaterial": true,
+    "areaPartitionToleranceMm2": 0.02,
+    "allSideSectionsRetainPhysicalHatching": true
+  }
+}

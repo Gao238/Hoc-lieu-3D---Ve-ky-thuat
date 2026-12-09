@@ -1,0 +1,95 @@
+{
+  "version": "2.0.0",
+  "date": "2026-11-22",
+  "units": "mm / mm²",
+  "samples": [
+    {
+      "sample": 1,
+      "defaultIndex": 6,
+      "frontPlaneZ": -19.0,
+      "sidePlaneX": 44.0,
+      "frontHatchArea": 917.0,
+      "sideHatchArea": 1168.0,
+      "frontBehindLength": 202.15,
+      "sideBehindLength": 69.86,
+      "displayHatchConvention": false
+    },
+    {
+      "sample": 2,
+      "defaultIndex": 6,
+      "frontPlaneZ": -17.5,
+      "sidePlaneX": 20.0,
+      "frontHatchArea": 310.75,
+      "sideHatchArea": 382.375,
+      "frontBehindLength": 89.67,
+      "sideBehindLength": 60.35,
+      "displayHatchConvention": false
+    },
+    {
+      "sample": 3,
+      "defaultIndex": 9,
+      "frontPlaneZ": -7.86,
+      "sidePlaneX": 21.0,
+      "frontHatchArea": 564.03,
+      "sideHatchArea": 381.811,
+      "frontBehindLength": 64.67,
+      "sideBehindLength": 38.07,
+      "displayHatchConvention": false
+    },
+    {
+      "sample": 4,
+      "defaultIndex": 6,
+      "frontPlaneZ": -17.0,
+      "sidePlaneX": 50.0,
+      "frontHatchArea": 2330.667,
+      "sideHatchArea": 3526.0,
+      "frontBehindLength": 141.45,
+      "sideBehindLength": 0,
+      "displayHatchConvention": false
+    },
+    {
+      "sample": 5,
+      "defaultIndex": 6,
+      "frontPlaneZ": -20.0,
+      "sidePlaneX": 31.5,
+      "frontHatchArea": 1434.778,
+      "sideHatchArea": 1109.5,
+      "frontBehindLength": 69.39,
+      "sideBehindLength": 57.61,
+      "displayHatchConvention": false
+    },
+    {
+      "sample": 6,
+      "defaultIndex": 6,
+      "frontPlaneZ": -15.5,
+      "sidePlaneX": 25.0,
+      "frontHatchArea": 533.634,
+      "sideHatchArea": 132.0,
+      "frontBehindLength": 111.7,
+      "sideBehindLength": 120.02,
+      "displayHatchConvention": false
+    },
+    {
+      "sample": 7,
+      "defaultIndex": 6,
+      "frontPlaneZ": -32.0,
+      "sidePlaneX": 45.0,
+      "frontHatchArea": 3991.621,
+      "sideHatchArea": 2320.0,
+      "frontBehindLength": 199.52,
+      "sideBehindLength": 203.23,
+      "displayHatchConvention": false
+    },
+    {
+      "sample": 8,
+      "defaultIndex": 9,
+      "frontPlaneZ": -11.5,
+      "sidePlaneX": 23.0,
+      "frontHatchArea": 1297.282,
+      "sideHatchArea": 1646.0,
+      "frontBehindLength": 191.22,
+      "sideBehindLength": 47.57,
+      "displayHatchConvention": false
+    }
+  ]
+}
