@@ -64,7 +64,7 @@
 .modal-body p{font-size:12px;color:#6b8192;line-height:1.5}
 [hidden]{display:none!important}
 @media(max-width:1200px){.workspace{grid-template-columns:19% 1fr 30%}.gallery{gap:13px}.card-image{height:210px}}
-@media(max-width:800px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.workspace{grid-template-columns:1fr;display:flex;flex-direction:column;height:auto}.reference-panel{order:2;min-height:180px}.model-panel{order:1;height:480px}.projection-panel{order:3;min-height:380px}.ref-image{height:220px}.projection-stage{min-height:310px}.modal-body{grid-template-columns:1fr}.modal-body .idw-thumb{margin:auto}}
+@media(max-width:800px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.workspace{grid-template-columns:1fr;display:flex;flex-direction:column;height:auto}.reference-panel{order:1;min-height:180px}.model-panel{order:2;height:480px}.projection-panel{order:3;min-height:380px}.ref-image{height:220px}.projection-stage{min-height:310px}.modal-body{grid-template-columns:1fr}.modal-body .idw-thumb{margin:auto}}
 @media(max-width:520px){.container{padding:8px 8px 20px}.gallery{grid-template-columns:1fr}.card-image{height:220px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.tabs button{padding:10px 4px;font-size:12px}.model-panel{height:340px}.projection-panel{min-height:340px}.gallery-intro h2{font-size:20px}.toolbar{flex-wrap:wrap}.hero{border-radius:12px}.hero h1{font-size:20px}}
 
 /* Font giao diện Unicode, tự có trong Windows/macOS/Android, offline tuyệt đối */
