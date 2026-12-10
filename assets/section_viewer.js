@@ -184,22 +184,22 @@ function sectionSVG(){
  </defs>${styles}<rect width="592" height="588" fill="#fff"/>
  ${projectionLines?`<path data-projection-guides="true" d="${projectionLines}" class="section-projection-guide"/>`:''}
  <g data-section-view="cut">${cutTitle}${cutLayer}</g><g data-section-view="reference">${referenceLayer}</g>
- <text x="296" y="554" text-anchor="middle" class="section-annotation">Hai hình cùng tỷ lệ · ${side?'Dóng theo chiều cao':'Dóng theo chiều dài'}</text>
- <text x="296" y="575" text-anchor="middle" class="section-annotation">${sample.conventionApplied?'Gân cắt dọc không gạch vẫn là vật liệu · Xem ghi chú':'Gạch nét mảnh: vật liệu cắt · Nét liền đậm: đường bao thấy'}</text>`;
+ ${sample.conventionApplied?'<text x="296" y="575" text-anchor="middle" class="section-annotation">Gân cắt dọc không gạch</text>':''}`;
+ const planePreview=$('planePreview');
+ if(planePreview){
+  planePreview.setAttribute('viewBox',side?'4 22 292 490':'36 306 520 258');
+  planePreview.innerHTML=`${styles}${referenceLayer}`;
+ }
  const fallback=$('fallbackDrawing');
  if(fallback){
-  fallback.hidden=mode==='original';
+  fallback.toggleAttribute('hidden',mode==='original');
   fallback.setAttribute('viewBox',side?'4 22 292 490':'36 306 520 258');
   fallback.setAttribute('aria-label',`Hình chiếu xác định vị trí mặt phẳng ${title}; hình cắt đang được trình bày ở bảng bên phải khi chọn đối chiếu.`);
   fallback.innerHTML=`${styles}${referenceLayer}`;
   const image=$('fallbackReference');if(image)image.hidden=mode!=='original';
-  const label=$('fallbackCaption');if(label)label.textContent=mode==='original'?'Quan sát hình vẽ kích thước.':`Vết cắt ${title} trên hình chiếu. Chọn bước 4 để đối chiếu hình cắt hoặc bước 5 để tự luyện.`;
+  const label=$('fallbackCaption');if(label)label.textContent=mode==='original'?'Hình kích thước':`Vết cắt ${title}`;
  }
  $('sectionLabel').textContent=`${title} · ${position} · hình cắt toàn phần`;
- const area=physicalPolys.reduce((a,p)=>a+(p.area||0),0);
- const notes=Array.isArray(sample.conventionNotes)?sample.conventionNotes.join(' '):'';
- $('sectionArea').textContent=`Diện tích tiết diện hình học: ${fmt(area)} mm².`+
-  (sample.conventionApplied?' Phần không gạch theo quy ước vẫn được tính trong diện tích vật liệu.':'')+(notes?' '+notes:'');
  if($('resultHeading'))$('resultHeading').textContent=side?'HÌNH CẮT CẠNH B–B · TOÀN PHẦN':'HÌNH CẮT ĐỨNG A–A · TOÀN PHẦN';
 }
 
@@ -210,47 +210,43 @@ function updateUI(){
  $('sliceRange').min=0;$('sliceRange').max=data.samples.length-1;$('sliceRange').value=idx;
  $('sliceRange').disabled=side;$('playSlice').disabled=side;
  $('sliceRange').setAttribute('aria-valuetext',coordinate);
- if($('planeChip'))$('planeChip').textContent=`${title}: ${coordinate} · song song ${side?'YZ':'XY'}`;
+ if($('planeChip'))$('planeChip').textContent=`${title} · Vết cắt trên hình chiếu ${side?'đứng':'bằng'} · ${coordinate}`;
  const planeButton=document.querySelector('[data-mode="plane"]'),sectionButton=document.querySelector('[data-mode="section"]');
  if(planeButton)planeButton.textContent='2. Mặt phẳng cắt '+title;
  if(sectionButton)sectionButton.textContent='4. Hình cắt '+title;
  document.title=pageTitleBase+' – Hình cắt '+title+' toàn phần';
  canvas.setAttribute('aria-label',`Mô hình vật thể với mặt phẳng cắt ${title}, ${coordinate}`);
  if($('practicePanel'))$('practicePanel').querySelector('span').textContent=
-  `Quan sát vật thể và mặt phẳng ${title} tại ${coordinate}. Tự vẽ hình cắt toàn phần vào vở, kiểm tra nét và vùng gạch, sau đó mở hình để đối chiếu.`;
- if($('cutNote'))$('cutNote').innerHTML=side?
-  `B–B ở giữa chiều dài, <strong>X₀ = ${fmt(coord)} mm</strong>. Bỏ phần <strong>X &lt; X₀</strong>, giữ phần <strong>X ≥ X₀</strong>; nhìn từ phía −X theo hướng +X.`:
-  `${data.samples.length} vị trí cắt A–A. Tại <strong>Z₀ = ${fmt(coord)} mm</strong>, giữ phần <strong>Z ≤ Z₀</strong>, bỏ phần <strong>Z &gt; Z₀</strong>; nhìn từ phía +Z theo hướng −Z.`;
+  `Tự vẽ hình cắt ${title}.`;
  $('sliceValue').textContent=coordinate;
  const controls=$('sliceRange').closest('.controls'),controlLabel=controls&&controls.querySelector('label');
- if(controlLabel)controlLabel.textContent=side?'Mặt phẳng B–B cố định tại giữa chiều dài':'Di chuyển mặt phẳng A–A theo trục Z';
+ if(controlLabel)controlLabel.textContent=side?'B–B: vị trí cố định':'Vị trí mặt phẳng A–A';
  if($('defaultSlice')){
   $('defaultSlice').disabled=side;
-  $('defaultSlice').textContent=side?`B–B cố định: ${coordinate}`:`Về mặt phẳng mặc định Z = ${fmt(data.samples[defaultIndex].z)} mm`;
+  $('defaultSlice').textContent=side?'B–B cố định':'Vị trí mặc định';
  }
- if($('halfStatus'))$('halfStatus').textContent=`Hình cắt ${side?'cạnh':'đứng'} ${title} · song song ${side?'YZ':'XY'} · ${coordinate} · Toàn phần`;
- if($('typeReview'))$('typeReview').textContent='Hình cắt toàn phần gồm vùng vật liệu trên mặt phẳng cắt và các nét thấy của phần còn lại. Gạch vật liệu bằng nét mảnh, thường nghiêng 45°; áp dụng quy ước riêng khi có gân hoặc phần tử cắt dọc.';
+ if($('halfStatus'))$('halfStatus').textContent=`Hình cắt ${side?'cạnh':'đứng'} ${title} · nhìn từ ${side?'trái':'trước'} · Toàn phần`;
  const show=mode==='cut'||mode==='section'||(mode==='practice'&&showAnswer);
- $('answerPanel').hidden=!show;$('answerDetails').hidden=!show;
+ $('answerPanel').hidden=!show;
  $('practicePanel').hidden=mode!=='practice'||showAnswer;
  $('hintPanel').hidden=show||mode==='practice';
  if(mode==='original'){
-  badge.textContent='Vật thể nguyên vẹn';$('rightTitle').textContent='Hướng dẫn quan sát';
-  $('hintPanel').innerHTML=`<div class="symbol">${rendererReady?'3D':'2D'}</div><strong>Quan sát vật thể trước khi cắt</strong><span>${rendererReady?'Xoay mô hình':'Xem hình tham chiếu'} để xác định phần đặc, phần rỗng và các rãnh. Tiếp theo chọn <strong>2. Mặt phẳng cắt ${title}</strong>.</span>`;
+  badge.textContent='Vật thể nguyên vẹn';$('rightTitle').textContent='Hình cắt';
+  $('hintPanel').innerHTML='<span>Chọn mặt phẳng cắt.</span>';
  }else if(mode==='plane'){
-  badge.textContent='Mặt phẳng '+title;$('rightTitle').textContent='Xác định mặt phẳng '+title;
-  $('hintPanel').innerHTML=`<div class="symbol">${title}</div><strong>Mặt phẳng cắt song song ${side?'YZ':'XY'}</strong><span>Vị trí hiện tại: <strong>${coordinate}</strong>. A–A di chuyển được theo Z; B–B cố định giữa chiều dài. Chọn <strong>3. Thực hiện cắt</strong> để xem phần giữ lại và hình cắt.</span>`;
+  badge.textContent='Mặt phẳng '+title;$('rightTitle').textContent='Vết cắt '+title;
+  $('hintPanel').innerHTML=`<svg id="planePreview" role="img" aria-label="Vết cắt và mũi tên hướng nhìn ${title}" style="width:100%;max-height:280px;display:block;background:white;border:1px solid #dce5ed;border-radius:8px"></svg>`;
  }else if(mode==='cut'){
-  badge.textContent='Vật thể sau cắt · '+title;$('rightTitle').textContent='Hình cắt toàn phần · '+title;
+  badge.textContent='Vật thể sau cắt · '+title;$('rightTitle').textContent='Hình cắt '+title;
  }else if(mode==='section'){
-  badge.textContent='Nhìn vuông góc mặt cắt · '+title;$('rightTitle').textContent='Hình cắt '+title+' · toàn phần';
+  badge.textContent='Nhìn vuông góc mặt cắt · '+title;$('rightTitle').textContent='Hình cắt '+title;
  }else{
-  badge.textContent=showAnswer?'Hình cắt để đối chiếu':'Tự luyện – đang ẩn hình cắt';$('rightTitle').textContent='Tự luyện vẽ hình cắt '+title;
+  badge.textContent=showAnswer?'Hình cắt để đối chiếu':'Tự luyện – đang ẩn hình cắt';$('rightTitle').textContent='Tự luyện '+title;
  }
  if(!rendererReady)badge.textContent='Chế độ 2D · '+title;
- $('canvasHelp').textContent=!rendererReady?'Bản vẽ 2D vẫn hoạt động: chọn mặt phẳng cắt, di chuyển A–A, xem hình cắt hoặc tự luyện.':
-  mode==='section'?(side?'Camera trực giao: từ −X nhìn theo +X.':'Camera trực giao: từ +Z nhìn theo −Z.')+' Dùng nút phóng to để xem kỹ.':
-  'Kéo chuột / ngón tay để xoay · Cuộn / chụm để phóng to, thu nhỏ.';
+ $('canvasHelp').textContent=!rendererReady?'Chế độ 2D':
+  mode==='section'?'Nhìn vuông góc mặt phẳng cắt':
+  'Kéo xoay · Chụm hoặc cuộn để thu phóng';
  sectionSVG();makePlane();invalidate();
 }
 function resetCamera(){az=halfView==='side'?-1.05:.72;el=.45;dist=9.5;zoom=1;}
@@ -289,7 +285,7 @@ $('zoomOut').addEventListener('click',()=>{if(mode==='section')zoom=Math.max(.5,
 function rendererFallback(error){
  rendererReady=false;gl=null;canvas.hidden=true;
  console.warn('3D không khả dụng; học liệu tiếp tục bằng SVG 2D.',error&&error.message||error);
- if(!$('renderFallback'))host.insertAdjacentHTML('beforeend',`<div class="render-fallback" id="renderFallback" role="status"><strong>Quan sát bằng hình 2D</strong><p>Thiết bị chưa hiển thị được mô hình 3D. Các hình cắt và chức năng tự luyện vẫn sử dụng được.</p><img id="fallbackReference" src="hinh_tham_chieu.png" alt="Hình vẽ kích thước vật thể"><svg id="fallbackDrawing" role="img" xmlns="http://www.w3.org/2000/svg" hidden></svg><p id="fallbackCaption"></p></div>`);
+ if(!$('renderFallback'))host.insertAdjacentHTML('beforeend',`<div class="render-fallback" id="renderFallback" role="status"><strong>3D không khả dụng · Chế độ 2D</strong><img id="fallbackReference" src="hinh_tham_chieu.png" alt="Hình vẽ kích thước vật thể"><svg id="fallbackDrawing" role="img" xmlns="http://www.w3.org/2000/svg" hidden></svg><p id="fallbackCaption"></p></div>`);
  ['resetView','zoomIn','zoomOut'].forEach(id=>{$(id).disabled=true;$(id).title='Chức năng thay đổi góc nhìn 3D';});
 }
 const touches=new Map();let oldPinch=null;

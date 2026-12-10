@@ -7,7 +7,7 @@ const model=window.LESSON_MODEL;
 const canvas=document.getElementById('cadCanvas');
 const box=document.getElementById('canvasHost');
 const badge=document.getElementById('viewBadge');
-const modeNames={free:'Quan sát tự do',front:'Hình chiếu đứng',top:'Hình chiếu bằng',side:'Hình chiếu cạnh',all:'Tổng hợp 3 hình chiếu'};
+const modeNames={free:'Quan sát 3D',front:'Hình chiếu đứng',top:'Hình chiếu bằng',side:'Hình chiếu cạnh',all:'Tổng hợp 3 hình chiếu'};
 let mode='free', az=0.68, el=0.38, dist=9.2, orthoZoom=1;
 let needDraw=false,gl=null,prog=null,progLine=null,triBuf=null,normBuf=null,lineBuf=null,rendererReady=false;
 let nTri=0,nLines=0;
@@ -124,7 +124,7 @@ function updateAnswer(){
 function setMode(next){
  mode=next;orthoZoom=1;revealed=false;
  document.querySelectorAll('[data-mode]').forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
- badge.textContent=rendererReady?(mode==='free'?'Quan sát tự do':(mode==='all'?'Quan sát 3D + ba hình chiếu':'Đối chiếu: '+modeNames[mode].toLowerCase())):'Chế độ học bằng hình 2D';
+ badge.textContent=rendererReady?(mode==='free'?'Quan sát 3D':(mode==='all'?'Tổng hợp 3 hình chiếu':modeNames[mode])):'Chế độ học bằng hình 2D';
  [all,placeholder,$('view-single'),allHidden].filter(Boolean).forEach(el=>el.hidden=true);
  if(views[mode]){
   projTitle.textContent=views[mode][0];singleImg.src=views[mode][1];
@@ -136,7 +136,7 @@ function setMode(next){
   projectionStatus.textContent='Bố trí hình chiếu theo phương pháp góc thứ nhất';
  }else{
   $('view-single').hidden=true;placeholder.hidden=false;
-  projTitle.textContent='Kết quả hình chiếu';
+  projTitle.textContent='Hình đối chiếu';
   projectionStatus.textContent='Chọn hướng nhìn để đối chiếu với hình 2D';
  }
  updateAnswer();invalidate();
@@ -202,7 +202,7 @@ document.addEventListener('keydown',e=>{
 function rendererFallback(error){
  rendererReady=false;gl=null;canvas.hidden=true;
  console.warn('3D không khả dụng; tiếp tục bằng hình 2D.',error&&error.message||error);
- if(!$('renderFallback'))box.insertAdjacentHTML('beforeend','<div class="render-error" id="renderFallback" role="status">Thiết bị chưa hiển thị được 3D. Bạn vẫn có thể chọn hướng nhìn, xem hình tham chiếu và tự luyện bằng các hình 2D.</div>');
+ if(!$('renderFallback'))box.insertAdjacentHTML('beforeend','<div class="render-error" id="renderFallback" role="status">3D không khả dụng. Vẫn có thể xem hình chiếu 2D.</div>');
  $('zoomIn').disabled=true;$('zoomOut').disabled=true;
 }
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();rendererFallback('Mất ngữ cảnh WebGL');setMode(mode);});

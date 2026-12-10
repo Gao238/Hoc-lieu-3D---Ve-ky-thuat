@@ -14,6 +14,110 @@ button{min-height:42px}button:disabled{cursor:default;opacity:.55}.skip-link{pos
 
 .render-fallback svg{display:block;width:100%;max-width:420px;height:auto;max-height:65%;object-fit:contain}.render-fallback svg[hidden],.render-fallback img[hidden]{display:none!important}
 
-/* Nut chuyen sang bai dung hinh chieu thu ba trong thanh dieu huong. */
-.top-links a.btn-primary{color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;text-align:center}.top-links a.btn-primary:hover{color:#fff;text-decoration:none}
-@media print{.top-links a.btn-primary{display:none}}
+/* V2.3: identification note */
+.sample-note{border-left:3px solid #176c9c;padding:6px 10px;background:#edf6fc;color:#164f73;}
+
+/* V2.3: make the cutting-plane preview visible without unnecessary vertical space. */
+.state-panel:has(#planePreview){justify-content:flex-start;gap:8px;padding:10px 12px;}
+.state-panel:has(#planePreview) .symbol{font-size:24px;line-height:1.1;}
+
+/* V2.4: minimal student-facing layout. Geometry and renderer are unchanged. */
+.compact-lesson .hero,.compact-home .hero{padding:12px 10px;margin:6px 0;border-radius:12px;box-shadow:none}
+.compact-lesson .hero h1,.compact-home .hero h1{margin:0;line-height:1.25;font-size:clamp(19px,2vw,30px)}
+.compact-lesson .top-links,.compact-home .top-links{margin:5px 2px 8px;gap:6px 12px}
+.compact-lesson .toolbar{margin:8px 0;justify-content:center}
+.compact-lesson .toolbar>div{display:flex;justify-content:center;gap:5px;flex-wrap:wrap}
+.compact-lesson .chip{font-size:12px;padding:4px 9px;margin:0;border-radius:7px}
+.compact-lesson .tabs{margin:8px 0;gap:6px}
+.compact-lesson .tabs button{min-height:42px;padding:8px 5px;font-size:13px}
+.compact-lesson .panel-title,.compact-lesson .panel h2{padding:8px 6px;min-height:0;font-size:15px;line-height:1.35}
+.compact-lesson .reference-panel{display:flex;flex-direction:column;min-height:0}
+.compact-lesson .ref-image{flex:1;min-height:0;height:auto;padding:8px}
+.compact-lesson .ref-footer{height:auto;min-height:0;padding:6px;display:flex;justify-content:center;align-items:center;border-top:1px solid #e5edf3}
+.compact-lesson .ref-footer .btn{padding:5px 10px;font-size:12px;min-height:36px;display:inline-flex;align-items:center;justify-content:center}
+.compact-lesson .model-controls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:6px;border-top:1px solid #e5edf3;background:white}
+.compact-lesson .model-controls .btn{font-size:12px;padding:6px 9px;min-height:36px}
+.compact-lesson .canvas-hint,.compact-lesson .canvas-help{height:auto;min-height:0;padding:4px 6px;font-size:11px;line-height:1.4;text-align:center}
+.compact-lesson .badge{font-size:11px;padding:5px 9px;top:7px;right:7px}
+.compact-lesson .bottom-controls,.compact-lesson .footer-actions{margin:8px 0;gap:6px}
+.compact-lesson .bottom-controls .btn,.compact-lesson .footer-actions .btn{font-size:13px;padding:8px 12px}
+.compact-lesson .print-status:empty{display:none}
+.compact-lesson .lesson-links{margin:12px 0 6px}
+.compact-lesson .source-line{text-align:center;margin:6px 0;font-size:11px}
+.compact-lesson .source-line a{color:#61788a}
+.compact-lesson .modal-body.image-only{grid-template-columns:1fr}
+.compact-lesson .modal-body.image-only img{max-height:75vh}
+.compact-lesson .practice-bar{padding:6px 10px;font-size:12px}
+.compact-lesson .practice-placeholder{min-height:0;padding:12px;gap:8px}
+.compact-lesson .projection-stage{padding:8px}
+.compact-lesson .aggregate-actions{margin:0}
+.compact-lesson .cut-modes{padding:0;border:0;background:transparent;margin:8px 0;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.compact-lesson .cut-modes .cut-btn{min-height:42px;padding:8px 5px;font-size:13px}
+.compact-lesson .controls{padding:8px 10px}
+.compact-lesson .controls label{font-size:12px;margin-bottom:5px}
+.compact-lesson .range-row{gap:6px}
+.compact-lesson .controls .btn{font-size:12px;padding:5px 9px;min-height:36px}
+.compact-lesson #defaultSlice{margin-top:6px}
+.compact-lesson .right-inner{min-height:0;padding:8px}
+.compact-lesson .state-panel{min-height:0;padding:12px 8px;gap:8px;font-size:13px}
+.compact-lesson .state-panel:has(#planePreview){padding:0}
+.compact-lesson .inline-options{gap:6px 12px;margin:6px 0 0}
+.compact-lesson .inline-options label{font-size:12px}
+.compact-lesson .section-label{font-size:11px;margin-top:4px}
+.compact-lesson[data-lesson=section] .reference-panel .ref{flex:1;min-height:0;height:auto;padding:8px}
+.compact-home .home-actions{margin:14px 0;gap:12px}
+.compact-home .topic{min-height:110px;padding:18px;gap:8px;justify-content:center}
+.compact-home .topic .name{font-size:clamp(18px,2vw,25px)}
+.compact-home .topic .num{font-size:11px}
+.compact-home .flow{margin-top:12px;gap:8px}
+.compact-home .item-desc{gap:3px;padding:9px 12px}
+.compact-home .item-title{font-size:17px}
+.compact-home .code,.compact-home .dims{font-size:12px}
+.compact-home .result-count{margin:8px 0 0;min-height:0}
+.compact-home .foot{margin-top:12px;padding-top:10px}
+@media(max-width:800px){
+ .compact-lesson .workspace{display:flex;flex-direction:column;height:auto;min-height:0;gap:8px}
+ .compact-lesson .reference-panel{order:1}
+ .compact-lesson .model-panel{order:2;height:auto;flex:none}
+ .compact-lesson .projection-panel{order:3;min-height:0}
+ .compact-lesson .ref-image{height:clamp(150px,45vw,240px);flex:none}
+ .compact-lesson .canvas-host,.compact-lesson .canvas-wrap{height:clamp(220px,65vw,400px);min-height:0;flex:none}
+ .compact-lesson .projection-stage{height:clamp(220px,66vw,420px);min-height:0;flex:none}
+ .compact-lesson .projection-stage:has(#view-placeholder:not([hidden])){height:auto;min-height:60px}
+ .compact-lesson .projection-stage:has(#view-all:not([hidden])){height:clamp(260px,86vw,480px)}
+ .compact-lesson .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .compact-lesson .tabs button:last-child{grid-column:1/-1}
+ .compact-lesson[data-lesson=section] .reference-panel .ref{height:clamp(150px,45vw,240px);flex:none;max-height:none}
+ .compact-lesson[data-lesson=section] .reference-panel .ref img{max-height:clamp(134px,41vw,224px)}
+ .compact-lesson .right-inner{min-height:0}
+ .compact-lesson .controls .range-row input[type=range]{flex-basis:100%;min-height:24px}
+ .compact-lesson .model-controls .btn,.compact-lesson .ref-footer .btn,.compact-lesson .controls .btn{min-height:42px}
+}
+@media(max-width:520px){
+ .compact-lesson .container,.compact-home .container{padding:8px 8px 18px}
+ .compact-lesson .wrap{width:auto;margin:0 8px;padding-bottom:18px}
+ .compact-lesson .hero h1,.compact-home .hero h1{font-size:18px}
+ .compact-lesson .top-links,.compact-home .top-links{font-size:11px}
+ .compact-lesson .tabs button,.compact-lesson .cut-modes .cut-btn{font-size:12px;min-height:44px}
+ .compact-lesson .badge{font-size:10px}
+ .compact-home .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .compact-home .thumb{height:clamp(105px,35vw,165px);padding:6px}
+ .compact-home .item-desc{padding:8px}
+ .compact-home .topic{min-height:90px;padding:14px}
+ .compact-home .search{padding:8px 10px}
+}
+@media print{
+ .compact-lesson .model-controls,.compact-lesson .ref-footer{display:none!important}
+ .compact-lesson .projection-stage{height:auto!important}
+ .compact-lesson .print-note{display:block!important}
+}
+
+/* Keep thumbnail images inside their card and simplify unavailable-3D state. */
+.compact-home .thumb{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.compact-home .thumb img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.compact-lesson .model-panel:has(#renderFallback) .model-controls,.compact-lesson .model-panel:has(#renderFallback) .canvas-hint,.compact-lesson .model-panel:has(#renderFallback) .canvas-help,.compact-lesson .model-panel:has(#renderFallback) .badge{display:none}
+.compact-lesson .render-fallback{gap:6px;padding:10px}
+.compact-lesson .render-fallback svg{max-height:75%}
+.compact-lesson .render-error{font-size:13px;padding:12px}
+
+.compact-home:has(#library:not([hidden])) .hero{display:none}

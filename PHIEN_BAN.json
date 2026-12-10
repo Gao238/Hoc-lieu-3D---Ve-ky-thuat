@@ -1,14 +1,16 @@
 {
-  "version": "2.2.0",
-  "release_date": "2026-12-09",
+  "version": "2.4.0",
+  "release_date": "2026-12-10",
   "entrypoint": "index.html",
   "models": 8,
   "topics": 2,
   "projection_sheets": 8,
   "default_section_sheets": 16,
   "front_cut_positions_per_model": 13,
-  "source_excerpt_pages": 9,
+  "source_excerpt_pages": 0,
   "reference_pack_pages": 26,
   "requires_network": false,
-  "base_version": "2.1.0"
+  "changes": "Tinh gọn giao diện 16 trang học tập và thư viện; giữ nguyên dữ liệu và thuật toán hình học.",
+  "supports_github_pages": true,
+  "package": "web-sinh-vien"
 }
