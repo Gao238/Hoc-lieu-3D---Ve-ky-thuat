@@ -1,6 +1,6 @@
 # Học liệu 3D tương tác – Vẽ kỹ thuật
 
-V2.4 – 8 mẫu, hai chuyên đề: Ba hình chiếu vuông góc và Hình cắt toàn phần.
+V2.5 – 8 mẫu, hai chuyên đề: Ba hình chiếu vuông góc và Hình cắt toàn phần.
 
 ## Đăng bằng GitHub Pages
 

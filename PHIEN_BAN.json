@@ -1,6 +1,6 @@
 {
-  "version": "2.4.0",
-  "release_date": "2026-12-10",
+  "version": "2.5.0",
+  "release_date": "2026-12-11",
   "entrypoint": "index.html",
   "models": 8,
   "topics": 2,
@@ -10,7 +10,7 @@
   "source_excerpt_pages": 0,
   "reference_pack_pages": 26,
   "requires_network": false,
-  "changes": "Tinh gọn giao diện 16 trang học tập và thư viện; giữ nguyên dữ liệu và thuật toán hình học.",
+  "changes": "Tô màu phần trước/sau mặt phẳng cắt A–A/B–B; sửa chỉ dẫn hướng nhìn, bỏ nét nối; giữ nguyên dữ liệu hình học và giao diện V2.4.",
   "supports_github_pages": true,
   "package": "web-sinh-vien"
 }

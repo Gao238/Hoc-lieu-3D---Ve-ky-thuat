@@ -23,8 +23,8 @@ function initRenderer(){
  if(!original||!original.positions||!original.normals)throw Error('Thiếu dữ liệu mô hình 3D');
  gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true});
  if(!gl)throw Error('WebGL không khả dụng');
- progMesh=program('attribute vec3 aPos;attribute vec3 aNormal;uniform mat4 uMVP;varying vec3 vNormal;void main(){vNormal=aNormal;gl_Position=uMVP*vec4(aPos,1.0);}',
-'precision mediump float;varying vec3 vNormal;uniform vec3 uBase;void main(){vec3 n=normalize(vNormal);vec3 key=normalize(vec3(.5,.78,.94));float d=max(dot(n,key),0.0);float f=max(dot(n,normalize(vec3(-.7,.4,-.6))),0.0);float shade=.53+.35*d+.09*f;gl_FragColor=vec4(uBase*shade,1.0);}');
+ progMesh=program('attribute vec3 aPos;attribute vec3 aNormal;uniform mat4 uMVP;varying mediump vec3 vNormal;varying mediump vec3 vPosition;void main(){vNormal=aNormal;vPosition=aPos;gl_Position=uMVP*vec4(aPos,1.0);}',
+'precision mediump float;varying mediump vec3 vNormal;varying mediump vec3 vPosition;uniform vec3 uBase;uniform bool uSplit;uniform vec3 uFrontAxis;uniform float uCutCoord;void main(){vec3 n=normalize(vNormal);vec3 key=normalize(vec3(.5,.78,.94));float d=max(dot(n,key),0.0);float f=max(dot(n,normalize(vec3(-.7,.4,-.6))),0.0);float shade=.53+.35*d+.09*f;vec3 base=uBase;if(uSplit){base=dot(vPosition,uFrontAxis)>uCutCoord?vec3(1.0,.59,.20):vec3(.35,.72,.96);}gl_FragColor=vec4(base*shade,1.0);}');
 progLine=program('attribute vec3 aPos;uniform mat4 uMVP;void main(){gl_Position=uMVP*vec4(aPos,1.0);}',
 'precision mediump float;uniform vec4 uColor;void main(){gl_FragColor=uColor;}');
  origGroup=group({body:original.positions,bodyNormals:original.normals,edges:original.edges});
@@ -49,9 +49,17 @@ function mvp(){const aspect=Math.max(.2,canvas.width/Math.max(canvas.height,1));
 if(mode==='section'){eye=halfView==='side'?[-12,0,0]:[0,0,12];const halfH=Math.max(1.95,2.25/aspect)/zoom;proj=orthographic(-halfH*aspect,halfH*aspect,-halfH,halfH,.1,100);}
 else{eye=[dist*Math.cos(el)*Math.sin(az),dist*Math.sin(el),dist*Math.cos(el)*Math.cos(az)];proj=perspective(38*Math.PI/180,aspect,.1,100);}
 return mul(proj,lookAt(eye,[0,0,0],up));}
-function meshDraw(pos,normals,color,matrix){if(!pos.count)return;
+function meshDraw(pos,normals,color,matrix,split=false){if(!pos.count)return;
 gl.useProgram(progMesh);gl.uniformMatrix4fv(gl.getUniformLocation(progMesh,'uMVP'),false,matrix);
 gl.uniform3fv(gl.getUniformLocation(progMesh,'uBase'),new Float32Array(color));
+// Phan truoc/sau duoc xac dinh theo huong nhin cat, khong theo camera xoay.
+// A-A: +Z la phan bo; B-B: -X la phan bo. To mau tung fragment,
+// ke ca tren tam giac cat ngang mat phang, khong thay doi hinh hoc.
+gl.uniform1i(gl.getUniformLocation(progMesh,'uSplit'),split?1:0);
+if(split){const side=halfView==='side';
+ gl.uniform3fv(gl.getUniformLocation(progMesh,'uFrontAxis'),new Float32Array(side?[-1,0,0]:[0,0,1]));
+ gl.uniform1f(gl.getUniformLocation(progMesh,'uCutCoord'),(side?-1:1)*normalizedPlaneCoord());
+}
 const p=gl.getAttribLocation(progMesh,'aPos'),n=gl.getAttribLocation(progMesh,'aNormal');
 gl.bindBuffer(gl.ARRAY_BUFFER,pos.buffer);gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,3,gl.FLOAT,false,0,0);
 gl.bindBuffer(gl.ARRAY_BUFFER,normals.buffer);gl.enableVertexAttribArray(n);gl.vertexAttribPointer(n,3,gl.FLOAT,false,0,0);
@@ -61,13 +69,21 @@ gl.useProgram(progLine);gl.uniformMatrix4fv(gl.getUniformLocation(progLine,'uMVP
 const loc=gl.getAttribLocation(progLine,'aPos');gl.bindBuffer(gl.ARRAY_BUFFER,buffer.buffer);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
 gl.drawArrays(primitive,0,buffer.count);gl.disableVertexAttribArray(loc);}
 let planeFill=null,planeOutline=null;
+function normalizedPlaneCoord(){
+ const bb=fullSection.bounds||technical.bounds||original.bbox;
+ const scale=4/Math.max(...[0,1,2].map(i=>bb.max[i]-bb.min[i]));
+ const axis=halfView==='side'?0:2;
+ const position=axis===0?fullSection.side.x:data.samples[idx].z;
+ return (position-(bb.min[axis]+bb.max[axis])/2)*scale;
+}
+function previewingPlane(){return mode==='plane'||(mode==='practice'&&!showAnswer);}
 function makePlane(){
  if(!rendererReady)return;
  if(planeFill)gl.deleteBuffer(planeFill.buffer);if(planeOutline)gl.deleteBuffer(planeOutline.buffer);
  let a,b,c,d;
  if(halfView==='front'){
   const bb=fullSection.bounds||technical.bounds||original.bbox,ds=[0,1,2].map(i=>bb.max[i]-bb.min[i]),scale=4/Math.max(...ds);
-  const z=(data.samples[idx].z-(bb.min[2]+bb.max[2])/2)*scale;
+  const z=normalizedPlaneCoord();
   const xlen=Math.max(0.6,ds[0]*scale*.58),ylen=Math.max(0.6,ds[1]*scale*.58);
   a=[-xlen,-ylen,z];b=[xlen,-ylen,z];c=[xlen,ylen,z];d=[-xlen,ylen,z];
  }else{
@@ -76,7 +92,7 @@ function makePlane(){
   const span=box?Math.max(...[0,1,2].map(i=>box.max[i]-box.min[i])):40;
   const h=box?Math.max(.6,(box.max[1]-box.min[1])/span*2.35):2.2;
   const zlen=box?Math.max(.6,(box.max[2]-box.min[2])/span*2.35):2.2;
-  a=[0,-h,-zlen];b=[0,h,-zlen];c=[0,h,zlen];d=[0,-h,zlen];
+  const x=normalizedPlaneCoord();a=[x,-h,-zlen];b=[x,h,-zlen];c=[x,h,zlen];d=[x,-h,zlen];
  }
  planeFill=mkBuffer([...a,...b,...c,...a,...c,...d]);
  planeOutline=mkBuffer([...a,...b,...b,...c,...c,...d,...d,...a]);}
@@ -88,7 +104,7 @@ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
 const mat=mvp();const useCut=(mode==='cut'||mode==='section'||(mode==='practice'&&showAnswer));
 function renderOne(g,isCut){
  gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.1,1.1);gl.depthMask(true);
- meshDraw(g.body,g.norm,[.70,.71,.73],mat);
+ meshDraw(g.body,g.norm,[.70,.71,.73],mat,!isCut&&previewingPlane());
  if(isCut)meshDraw(g.cap,g.capNorm,[1.0,.76,.42],mat);
  gl.disable(gl.POLYGON_OFFSET_FILL);gl.depthMask(false);
  simpleDraw(g.edges,[.12,.16,.20,1],mat,gl.LINES);
@@ -96,9 +112,9 @@ function renderOne(g,isCut){
  gl.depthMask(true);
 }
 renderOne(useCut?cutGroup():origGroup,useCut);
-if(mode==='plane'||(mode==='practice'&&!showAnswer)){
+if(previewingPlane()){
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
- simpleDraw(planeFill,[.20,.59,.83,.25],mat,gl.TRIANGLES);
+ simpleDraw(planeFill,[.55,.83,.96,.19],mat,gl.TRIANGLES);
  gl.disable(gl.DEPTH_TEST);simpleDraw(planeOutline,[.08,.43,.74,.92],mat,gl.LINES);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
 }
 gl.depthMask(true);}
@@ -137,19 +153,22 @@ function sectionSVG(){
  const behindPaths=lines(sample.behindVisible||[],cutX,cutY);
  const refPaths=lines(side?fullSection.frontVisible:fullSection.topVisible,refX,refY);
  const strokeBehind=$('highlightRear')?.checked?'#0b65aa':'#101010';
+ // Chi hai net dam o hai dau; mui ten tu phia bo, dinh cham net dam.
  let mark='';
  if(side){
   const x=refX(sample.x),yt=refY(bb.max[1])-18,yb=refY(bb.min[1])+18;
-  mark=`<path d="M${x} ${yt}V${yb}" class="section-cut-guide"/>
-   <path d="M${x} ${yt}v18 M${x} ${yb-18}v18 M${x} ${yt+8}h30 M${x} ${yb-8}h30" class="section-cut-end"/>
-   <path d="M${x+30} ${yt+8}l-11 -5v10Z M${x+30} ${yb-8}l-11 -5v10Z" fill="#111"/>
-   <text x="${x+35}" y="${yt+4}" class="section-marker">B</text><text x="${x+35}" y="${yb-18}" class="section-marker">B</text>`;
+  const a=yt+9,b=yb-9;
+  mark=`<path data-cut-marker="ends" d="M${x} ${yt}v18 M${x} ${yb-18}v18" class="section-cut-end"/>
+   <path data-cut-marker="shafts" d="M${x-28} ${a}H${x-8} M${x-28} ${b}H${x-8}" class="section-cut-arrow"/>
+   <path data-cut-marker="tips" d="M${x} ${a}l-11 -5.5v11Z M${x} ${b}l-11 -5.5v11Z" fill="#111"/>
+   <text x="${x-28}" y="${a-9}" class="section-marker">B</text><text x="${x-28}" y="${b+21}" class="section-marker">B</text>`;
  }else{
   const y=refY(-sample.z),l=refX(bb.min[0])-18,r=refX(bb.max[0])+18;
-  mark=`<path d="M${l} ${y}H${r}" class="section-cut-guide"/>
-   <path d="M${l} ${y}h18 M${r-18} ${y}h18 M${l+9} ${y}v-26 M${r-9} ${y}v-26" class="section-cut-end"/>
-   <path d="M${l+9} ${y-26}l-5.5 11h11Z M${r-9} ${y-26}l-5.5 11h11Z" fill="#111"/>
-   <text x="${l-10}" y="${y-30}" class="section-marker">A</text><text x="${r+9}" y="${y-30}" class="section-marker">A</text>`;
+  const a=l+9,b=r-9;
+  mark=`<path data-cut-marker="ends" d="M${l} ${y}h18 M${r-18} ${y}h18" class="section-cut-end"/>
+   <path data-cut-marker="shafts" d="M${a} ${y+28}V${y+8} M${b} ${y+28}V${y+8}" class="section-cut-arrow"/>
+   <path data-cut-marker="tips" d="M${a} ${y}l-5.5 11h11Z M${b} ${y}l-5.5 11h11Z" fill="#111"/>
+   <text x="${a-11}" y="${y+22}" text-anchor="end" class="section-marker">A</text><text x="${b+11}" y="${y+22}" class="section-marker">A</text>`;
  }
  let projectionLines='';
  if($('projectionGuides')?.checked){
@@ -160,15 +179,15 @@ function sectionSVG(){
  }
  const styles=`<style>
   .section-visible{fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-  .section-cut-guide{fill:none;stroke:#333;stroke-width:1.15;stroke-dasharray:16 4 2 4}
   .section-cut-end{fill:none;stroke:#111;stroke-width:3.1}
+  .section-cut-arrow{fill:none;stroke:#111;stroke-width:1.8}
   .section-marker{font:italic 17px Arial,sans-serif;fill:#111}
   .section-view-title{font:italic 18px Arial,sans-serif;fill:#111}
   .section-annotation{font:13px Arial,sans-serif;fill:#536474}
   .section-projection-guide{fill:none;stroke:#3184a7;stroke-width:.9;stroke-dasharray:5 4}
  </style>`;
- const refTitle=side?'<text x="145" y="43" text-anchor="middle" class="section-view-title">Hình chiếu đứng · vết B–B</text>':
-  '<text x="296" y="331" text-anchor="middle" class="section-view-title">Hình chiếu bằng · vết A–A</text>';
+ const refTitle=side?'<text x="145" y="43" text-anchor="middle" class="section-view-title">Hình chiếu đứng</text>':
+  '<text x="296" y="331" text-anchor="middle" class="section-view-title">Hình chiếu bằng</text>';
  const position=side?`X = ${fmt(sample.x)} mm`:`Z = ${fmt(sample.z)} mm`;
  const cutTitle=(side?'<text x="445" y="43" text-anchor="middle" class="section-view-title">Hình cắt cạnh B–B</text>':
   '<text x="296" y="29" text-anchor="middle" class="section-view-title">Hình cắt đứng A–A</text>')+
@@ -197,7 +216,7 @@ function sectionSVG(){
   fallback.setAttribute('aria-label',`Hình chiếu xác định vị trí mặt phẳng ${title}; hình cắt đang được trình bày ở bảng bên phải khi chọn đối chiếu.`);
   fallback.innerHTML=`${styles}${referenceLayer}`;
   const image=$('fallbackReference');if(image)image.hidden=mode!=='original';
-  const label=$('fallbackCaption');if(label)label.textContent=mode==='original'?'Hình kích thước':`Vết cắt ${title}`;
+  const label=$('fallbackCaption');if(label)label.textContent=mode==='original'?'Hình kích thước':`Mặt cắt ${title}`;
  }
  $('sectionLabel').textContent=`${title} · ${position} · hình cắt toàn phần`;
  if($('resultHeading'))$('resultHeading').textContent=side?'HÌNH CẮT CẠNH B–B · TOÀN PHẦN':'HÌNH CẮT ĐỨNG A–A · TOÀN PHẦN';
@@ -210,7 +229,7 @@ function updateUI(){
  $('sliceRange').min=0;$('sliceRange').max=data.samples.length-1;$('sliceRange').value=idx;
  $('sliceRange').disabled=side;$('playSlice').disabled=side;
  $('sliceRange').setAttribute('aria-valuetext',coordinate);
- if($('planeChip'))$('planeChip').textContent=`${title} · Vết cắt trên hình chiếu ${side?'đứng':'bằng'} · ${coordinate}`;
+ if($('planeChip'))$('planeChip').textContent=`${title} · Mặt phẳng cắt trên hình chiếu ${side?'đứng':'bằng'} · ${coordinate}`;
  const planeButton=document.querySelector('[data-mode="plane"]'),sectionButton=document.querySelector('[data-mode="section"]');
  if(planeButton)planeButton.textContent='2. Mặt phẳng cắt '+title;
  if(sectionButton)sectionButton.textContent='4. Hình cắt '+title;
@@ -234,8 +253,8 @@ function updateUI(){
   badge.textContent='Vật thể nguyên vẹn';$('rightTitle').textContent='Hình cắt';
   $('hintPanel').innerHTML='<span>Chọn mặt phẳng cắt.</span>';
  }else if(mode==='plane'){
-  badge.textContent='Mặt phẳng '+title;$('rightTitle').textContent='Vết cắt '+title;
-  $('hintPanel').innerHTML=`<svg id="planePreview" role="img" aria-label="Vết cắt và mũi tên hướng nhìn ${title}" style="width:100%;max-height:280px;display:block;background:white;border:1px solid #dce5ed;border-radius:8px"></svg>`;
+  badge.textContent='Mặt phẳng '+title;$('rightTitle').textContent='Mặt cắt '+title;
+  $('hintPanel').innerHTML=`<svg id="planePreview" role="img" aria-label="Vị trí mặt phẳng cắt và mũi tên hướng nhìn ${title}" style="width:100%;max-height:280px;display:block;background:white;border:1px solid #dce5ed;border-radius:8px"></svg>`;
  }else if(mode==='cut'){
   badge.textContent='Vật thể sau cắt · '+title;$('rightTitle').textContent='Hình cắt '+title;
  }else if(mode==='section'){
@@ -244,7 +263,10 @@ function updateUI(){
   badge.textContent=showAnswer?'Hình cắt để đối chiếu':'Tự luyện – đang ẩn hình cắt';$('rightTitle').textContent='Tự luyện '+title;
  }
  if(!rendererReady)badge.textContent='Chế độ 2D · '+title;
- $('canvasHelp').textContent=!rendererReady?'Chế độ 2D':
+ const help=$('canvasHelp');
+ if(rendererReady&&previewingPlane()){
+  help.innerHTML='<span class="cut-color-key"><i class="cut-swatch cut-front" aria-hidden="true"></i> Phía trước (bỏ)</span><span class="cut-color-key"><i class="cut-swatch cut-rear" aria-hidden="true"></i> Phía sau (giữ)</span>';
+ }else help.textContent=!rendererReady?'Chế độ 2D':
   mode==='section'?'Nhìn vuông góc mặt phẳng cắt':
   'Kéo xoay · Chụm hoặc cuộn để thu phóng';
  sectionSVG();makePlane();invalidate();

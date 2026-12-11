@@ -76,3 +76,8 @@ button,input,select{font:inherit}
 .range-row{flex-wrap:wrap}.range-row input[type=range]{min-width:120px}.range-row .position{font-variant-numeric:tabular-nums}
 @media(min-width:981px) and (max-width:1160px){.workspace{grid-template-columns:180px minmax(0,1fr) 310px}}
 @media(max-width:640px){.range-row{gap:8px}.range-row input[type=range]{flex-basis:100%}.canvas-wrap{height:350px;min-height:350px}.toolbar>div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.ref-note{text-align:left}.section-note{font-size:12px}.controls{padding:12px}}
+
+/* V2.5: chu giai mau gon, chi hien khi quan sat mat phang cat. */
+.cut-color-key{display:inline-flex;align-items:center;gap:5px;margin:2px 8px;color:#173650;font-weight:650;font-size:12px}
+.cut-swatch{display:inline-block;width:13px;height:13px;border:1px solid #34485a;border-radius:3px;flex:none}
+.cut-front{background:#ee8d30}.cut-rear{background:#52a9df}

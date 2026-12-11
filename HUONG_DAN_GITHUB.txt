@@ -1,9 +1,9 @@
-HƯỚNG DẪN ĐĂNG HỌC LIỆU V2.4 LÊN GITHUB PAGES (WINDOWS)
+HƯỚNG DẪN ĐĂNG HỌC LIỆU V2.5 LÊN GITHUB PAGES (WINDOWS)
 1. Đăng ký hoặc đăng nhập https://github.com và tải GitHub Desktop tại https://desktop.github.com/.
-2. Giải nén gói HOC_LIEU_3D_V2.4_GITHUB_PAGES.zip. Bên trong có thư mục hoc-lieu-3d.
+2. Giải nén gói HOC_LIEU_3D_V2.5_GITHUB_PAGES.zip. Bên trong có thư mục hoc-lieu-3d.
 3. Trong GitHub Desktop: File > New repository. Name: hoc-lieu-3d. Chọn nơi lưu, Create repository.
 4. Repository > Show in Explorer. Sao chép TOÀN BỘ nội dung thư mục hoc-lieu-3d đã giải nén vào thư mục repo vừa tạo, giữ nguyên các thư mục con. index.html và .nojekyll nằm ngay ở gốc repo (không lồng thêm hoc-lieu-3d).
-5. GitHub Desktop: Summary = Khoi tao hoc lieu V2.4. Commit to main. Publish repository. Bỏ chọn Keep this code private nếu dùng GitHub Free và đã xác nhận quyền công khai. Publish repository.
+5. GitHub Desktop: Summary = Khoi tao hoc lieu V2.5. Commit to main. Publish repository. Bỏ chọn Keep this code private nếu dùng GitHub Free và đã xác nhận quyền công khai. Publish repository.
 6. Mở repo trên github.com: Settings > Pages > Build and deployment > Deploy from a branch > main > / (root) > Save. Sau khi triển khai thành công, bấm Visit site.
 7. Link minh họa: https://TEN-TAI-KHOAN.github.io/hoc-lieu-3d/ (thay tên tài khoản thật). Gửi sinh viên link này, không gửi ZIP.
 8. Cập nhật: chép các tệp và thư mục cập nhật vào CÙNG repo, kiểm tra Changes, Commit to main, Push origin. Giữ tên repo và đường dẫn. Khi GitHub Pages triển khai xong, sinh viên dùng link cũ.
